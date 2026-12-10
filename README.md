@@ -2,6 +2,16 @@
 
 A lightweight, standalone Windows Terminal User Interface (TUI) tool written in Rust to check if your PC can run Steam games—without opening a browser or running heavy background launchers.
 
+## Preview
+
+![Can This Steam Run TUI](assets/banner-v0.2.0.png)
+
+### Popups & Transparency
+
+| Benchmark Methodology (`[?]`) | Raw Steam Store Specs (`[D]`) |
+| :---: | :---: |
+| <img src="assets/modal-methodology.png" width="420" alt="Benchmark Methodology Modal"> | <img src="assets/modal-raw-specs.png" width="420" alt="Raw Steam Store Specs Modal"> |
+
 ## Data Transparency & Benchmark Methodology
 
 - **100% Live Steam Store Data:** All game search results, cover thumbnails, VR flags, and Minimum/Recommended PC hardware requirements are fetched directly in real time from the official public **Steam Store APIs** (`storesearch` and `appdetails`).
