@@ -1,34 +1,40 @@
-# Can This Game Run ?
+# Can This Steam Run ?
 
-A lightweight, standalone Windows Terminal User Interface (TUI) tool written in Rust to check if your PC can run Steam games—without opening a browser or running heavy Electron apps.
+A lightweight, standalone Windows Terminal User Interface (TUI) tool written in Rust to check if your PC can run Steam games—without opening a browser or running heavy background launchers.
+
+## Data Transparency & Benchmark Methodology
+
+- **100% Live Steam Store Data:** All game search results, cover thumbnails, VR flags, and Minimum/Recommended PC hardware requirements are fetched directly in real time from the official public **Steam Store APIs** (`storesearch` and `appdetails`).
+- **GPU Gaming Index:** Embedded reference scores normalized from 1080p rasterization benchmarks (**3DMark Time Spy Graphics** & **TechPowerUp Relative Performance**), calibrated separately for **Laptop/Mobile** vs. **Desktop** GPUs.
+- **CPU Gaming Index:** Embedded reference scores curated from **PassMark CPU Mark** and **3DMark CPU Profile**, weighted toward gaming workloads rather than raw multi-core rendering throughput.
+- **Local-Only Hardware Scan:** Your PC's CPU, GPU, RAM, and available disk space are read locally via Windows WMI and `sysinfo`. No telemetry or hardware data leaves your machine.
 
 ## Features
 
-- **Automatic Hardware Detection:** Instantly reads your CPU, dedicated/integrated GPU (via Windows WMI), total RAM, and available storage across all active drives.
-- **Direct Steam Integration:** Search any game by title and fetch official Minimum and Recommended PC requirements directly from the Steam Store API.
-- **Relative Performance Scoring:** Evaluates your CPU and GPU against game requirements using an embedded hardware benchmark database (`hardware_db.json`) with smart name normalization and `OR`/`/` fallback handling.
-- **Interactive Ratatui Dashboard:** Navigate search results with arrow keys, view performance percentage gauges, and compare Minimum vs. Recommended specs side by side.
-- **Single-Binary Portable Executable:** Compiles down to a ~3–4 MB standalone `.exe` with zero runtime dependencies.
+- **Automatic Hardware Detection:** Reads your CPU, dedicated/integrated GPU, total RAM, and available storage across all active drives.
+- **Clear Percentage Comparison:** Compares your hardware against Steam requirements using straightforward percentage ratios (e.g., `190% of i5-6600k`, `86% of rx 580`) with toggleable Minimum/Recommended gauges (`M` / `R` / `Space`).
+- **Micro Cover Art Preview:** Renders a compact ANSI half-block (`▀`) preview of the game's Steam Store header image directly inside the terminal.
+- **Raw Specs (`D`) & Methodology (`?`) Popups:** View the unparsed Steam Store requirements side-by-side or inspect the benchmark methodology directly inside the TUI.
 
 ## Keyboard Controls
 
 | Key | Action |
 | :--- | :--- |
-| `Type` + `Enter` | Search for a game on Steam |
-| `↑` / `↓` | Navigate through search results |
-| `Enter` *(in list)* | Fetch requirements and run compatibility analysis |
-| `Tab` or `/` | Switch focus back to the search bar |
-| `Esc` | Exit the application |
+| `Type` + `Enter` | Search the Steam Store catalog (supports shortcuts like `gta`, `rdr2`, `cs2`) |
+| `Ctrl + A` / `Ctrl + U` | Select all or clear the search input |
+| `↑` / `↓` | Browse search results |
+| `Enter` *(in list)* | Fetch Steam specs & cover preview |
+| `M` / `R` or `Space` | Switch performance gauges between Minimum and Recommended |
+| `D` | Open/close the Raw Steam Store Specs popup |
+| `?` | Open/close the Data Sources & Benchmark Methodology popup |
+| `Tab` or `/` | Jump back to the search box (auto-selects previous query) |
+| `Esc` | Quit the application |
 
-## Quick Start
+## Build from Source
 
-### Option 1: Run Pre-built Executable
-Download `can-this-game-run.exe` from the [Releases](../../releases) page and double-click it, or run it directly from Command Prompt / PowerShell.
-
-### Option 2: Build from Source
 Requires [Rust](https://www.rust-lang.org/tools/install) and Microsoft C++ Build Tools on Windows:
 
 ```powershell
-git clone [https://github.com/SlowlyFailingSchool/can-this-game-run.git](https://github.com/SlowlyFailingSchool/can-this-game-run.git)
-cd can-this-game-run
+git clone [https://github.com/SlowlyFailingSchool/Can-this-Steam-Run.git](https://github.com/SlowlyFailingSchool/Can-this-Steam-Run.git)
+cd can-this-steam-run
 cargo build --release

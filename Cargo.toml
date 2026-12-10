@@ -1,8 +1,8 @@
 [package]
-name = "can-this-game-run"
-version = "0.1.0"
+name = "can-this-steam-run"
+version = "0.2.0"
 edition = "2021"
-description = "Lightweight Rust TUI tool to check if your Windows PC can run Steam games."
+description = "Lightweight Windows TUI tool to check if your PC can run Steam games, powered by live Steam Store data."
 
 [dependencies]
 sysinfo = "0.31"
@@ -13,9 +13,10 @@ reqwest = { version = "0.12", features = ["blocking", "json"] }
 regex = "1.10"
 ratatui = "0.29"
 crossterm = "0.28"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 
 [profile.release]
-opt-level = "z"     # Optimasi ukuran biner sekecil mungkin
-lto = true          # Link-Time Optimization untuk membuang kode tak terpakai
-codegen-units = 1   # Optimasi penuh dalam satu unit kompilasi
-strip = true        # Hapus simbol debug dari binary final
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
